@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Track your Trustway delivery, contact your courier, and create delivery receipts."
+    />
+    <meta name="theme-color" content="#f6f7f8" />
+    <title>Trustway Logistic Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#track" aria-label="Trustway home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M8 13.5 20 7l12 6.5v13L20 33l-12-6.5v-13Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="m14 20 4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>trustway</strong><small>LOGISTIC SERVICE</small></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-link active" href="#track" data-view-link="track">
+            <span class="nav-icon" aria-hidden="true">◉</span> Track shipment
+          </a>
+          <a class="nav-link" href="#receipt" data-view-link="receipt">
+            <span class="nav-icon" aria-hidden="true">▤</span> Receipt studio
+          </a>
+        </nav>
+
+        <div class="sidebar-label quick-label">QUICK LINKS</div>
+        <a class="nav-link" href="#contact" data-contact-link>
+          <span class="nav-icon" aria-hidden="true">↗</span> Contact your courier
+        </a>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon" aria-hidden="true">?</span>
+            <strong>Need a hand?</strong>
+            <p>Our delivery team is ready to help.</p>
+            <button class="text-button" type="button" data-contact-link>Talk to your courier <span>→</span></button>
+          </div>
+          <div class="profile">
+            <div class="avatar avatar-dark">AT</div>
+            <div><strong>Alex Taylor</strong><small>Client account</small></div>
+            <span class="profile-more" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumb-label">Track shipment</strong></div>
+          <div class="topbar-actions">
+            <span class="secure-pill"><span class="secure-dot"></span> Secure tracking</span>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>
+              <i></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="view-section" id="track-view" data-view="track">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">DELIVERY OVERVIEW</p>
+              <h1>Good morning, Alex <span class="wave" aria-hidden="true">✳</span></h1>
+              <p class="subheading">Your deliveries, all in one place.</p>
+            </div>
+            <button class="button button-outline share-button" type="button" id="copy-contact-link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21l1.7-1.7"/></svg>
+              Copy contact link
+            </button>
+          </div>
+
+          <section class="search-panel" aria-labelledby="tracking-heading">
+            <div class="search-copy">
+              <span class="search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              </span>
+              <div><h2 id="tracking-heading">Track a package</h2><p>Get the latest delivery updates in real time.</p></div>
+            </div>
+            <form class="tracking-form" id="tracking-form">
+              <label class="sr-only" for="tracking-number">Tracking number</label>
+              <input id="tracking-number" name="tracking" type="text" placeholder="Enter your tracking number" value="TW-2048-7193" autocomplete="off" />
+              <button class="button button-primary" type="submit">Track package <span>→</span></button>
+            </form>
+          </section>
+
+          <div class="section-heading">
+            <div><h2>Your shipment</h2><p>Here’s the latest on your delivery.</p></div>
+            <span class="sample-label">SAMPLE DATA · NOT LIVE</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon orange-icon">↗</span><span class="stat-label">DELIVERY STATUS</span></div>
+              <strong class="stat-value" id="status-value">On the way</strong>
+              <span class="stat-foot"><span class="mini-dot orange-dot"></span> Moving through the network</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon green-icon">◷</span><span class="stat-label">ESTIMATED ARRIVAL</span></div>
+              <strong class="stat-value">Today, 2:30 – 4:30 PM</strong>
+              <span class="stat-foot">About 2 hours away</span>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon blue-icon">⌖</span><span class="stat-label">CURRENT LOCATION</span></div>
+              <strong class="stat-value">Brooklyn, NY</strong>
+              <span class="stat-foot">Last scanned at 12:42 PM</span>
+            </article>
+          </div>
+
+          <div class="shipment-grid">
+            <article class="panel route-panel">
+              <div class="panel-heading">
+                <div><span class="panel-kicker">LIVE ROUTE</span><h3>On its way to you</h3></div>
+                <button class="icon-button more-button" type="button" aria-label="More shipment options">···</button>
+              </div>
+              <div class="route-map" aria-label="Illustrated route from Newark to Brooklyn">
+                <div class="map-grid"></div>
+                <span class="map-label label-newark">NEWARK</span>
+                <span class="map-label label-brooklyn">BROOKLYN</span>
+                <span class="map-label label-queens">QUEENS</span>
+                <span class="map-river"></span>
+                <svg class="route-line" viewBox="0 0 760 260" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="route-shadow" d="M90 190 C170 170 188 85 300 110 S430 206 505 149 601 105 674 72"/>
+                  <path class="route-path" d="M90 190 C170 170 188 85 300 110 S430 206 505 149 601 105 674 72"/>
+                </svg>
+                <span class="map-pin start-pin"><span></span></span>
+                <span class="map-pin end-pin"><span></span></span>
+                <span class="truck-marker" aria-label="Courier location">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="18" cy="18" r="1.8"/></svg>
+                </span>
+                <div class="map-attribution">Live route preview</div>
+              </div>
+              <div class="route-endpoints">
+                <div><span class="endpoint-dot start-endpoint"></span><div><small>ORIGIN</small><strong>Newark, NJ</strong></div></div>
+                <div class="route-duration"><span>••••••</span><small>Est. 2 hr 10 min</small></div>
+                <div class="endpoint-right"><span class="endpoint-dot finish-endpoint"></span><div><small>DESTINATION</small><strong>Brooklyn, NY</strong></div></div>
+              </div>
+            </article>
+
+            <article class="panel progress-panel">
+              <div class="panel-heading">
+                <div><span class="panel-kicker">SHIPMENT ACTIVITY</span><h3>Delivery progress</h3></div>
+                <span class="progress-count">3 of 4</span>
+              </div>
+              <div class="timeline">
+                <div class="timeline-item complete">
+                  <span class="timeline-marker"><span>✓</span></span>
+                  <div><strong>Package picked up</strong><p>Newark, NJ <span>·</span> Oct 23, 9:18 AM</p></div>
+                </div>
+                <div class="timeline-item complete">
+                  <span class="timeline-marker"><span>✓</span></span>
+                  <div><strong>Arrived at local facility</strong><p>Brooklyn, NY <span>·</span> Oct 24, 8:05 AM</p></div>
+                </div>
+                <div class="timeline-item current">
+                  <span class="timeline-marker"><span></span></span>
+                  <div><strong>Out for delivery</strong><p>Brooklyn, NY <span>·</span> Oct 24, 12:42 PM</p></div>
+                  <span class="now-tag">NOW</span>
+                </div>
+                <div class="timeline-item upcoming">
+                  <span class="timeline-marker"><span></span></span>
+                  <div><strong>Delivered</strong><p>Expected today by 4:30 PM</p></div>
+                </div>
+              </div>
+              <div class="tracking-id"><span>TRACKING NUMBER</span><strong id="tracking-display">TW-2048-7193</strong><button id="copy-tracking" type="button" aria-label="Copy tracking number">⧉</button></div>
+            </article>
+          </div>
+
+          <article class="courier-card">
+            <div class="courier-identity">
+              <div class="avatar courier-avatar">JM<span class="online-indicator"></span></div>
+              <div><span class="panel-kicker">YOUR COURIER</span><strong>Jordan Miller</strong><span class="courier-meta">On route <i>·</i> 4.9 <span class="star">★</span></span></div>
+            </div>
+            <p class="courier-message">Your courier is nearby and ready to help with your delivery.</p>
+            <div class="courier-actions">
+              <button class="button button-primary chat-button" type="button" data-contact-link><span class="chat-bubble-icon">•••</span> Message Jordan</button>
+              <button class="button button-outline phone-button" type="button" id="call-courier"><span>⌕</span> Request a call</button>
+            </div>
+          </article>
+          <footer class="footer-note">© 2024 Trustway Logistic Service <span>·</span> Moving what matters.</footer>
+        </section>
+
+        <section class="view-section receipt-view hidden" id="receipt-view" data-view="receipt">
+          <div class="welcome-row receipt-welcome">
+            <div><p class="eyebrow">COURIER TOOLS</p><h1>Receipt studio</h1><p class="subheading">Create a clear, professional delivery receipt.</p></div>
+          </div>
+          <div class="receipt-layout">
+            <section class="panel receipt-form-panel">
+              <div class="panel-heading"><div><span class="panel-kicker">CUSTOMIZE YOUR RECEIPT</span><h3>Delivery details</h3></div><span class="template-badge">YOUR TEMPLATE</span></div>
+              <form id="receipt-form" class="receipt-form">
+                <div class="form-row">
+                  <label>Sender / business<input name="sender" value="Trustway Logistic Service" required /></label>
+                  <label>Tracking number<input name="receiptTracking" value="TW-2048-7193" required /></label>
+                </div>
+                <div class="form-row">
+                  <label>Recipient name<input name="recipient" placeholder="e.g. Alex Taylor" value="Alex Taylor" required /></label>
+                  <label>Delivery date<input name="deliveryDate" type="date" required /></label>
+                </div>
+                <div class="form-row">
+                  <label>Delivery address<input name="address" value="128 Wythe Avenue, Brooklyn, NY" required /></label>
+                  <label>Package description<input name="package" value="Standard parcel" required /></label>
+                </div>
+                <label>Delivery notes<textarea name="notes" rows="3" placeholder="Add instructions, condition notes, or a thank-you message">Delivered to recipient at front door.</textarea></label>
+                <label class="checkbox-label"><input name="signature" type="checkbox" checked /> Include recipient signature line</label>
+                <div class="receipt-form-actions">
+                  <button class="button button-outline" type="reset">Reset details</button>
+                  <button class="button button-primary" type="button" id="print-receipt"><span>▣</span> Print / save receipt</button>
+                </div>
+              </form>
+            </section>
+            <aside class="receipt-preview-wrap">
+              <div class="preview-label"><span>LIVE PREVIEW</span><span class="preview-live"><i></i> Auto-saved</span></div>
+              <article class="receipt-paper" id="receipt-paper">
+                <div class="receipt-paper-head">
+                  <div class="receipt-brand"><span class="receipt-brand-mark">✓</span><div><strong>trustway</strong><small>LOGISTIC SERVICE</small></div></div>
+                  <span class="receipt-stamp">DELIVERY<br />RECEIPT</span>
+                </div>
+                <div class="receipt-rule"></div>
+                <div class="receipt-title"><span>PROOF OF DELIVERY</span><h2>Delivery complete</h2><p>Thank you for choosing Trustway.</p></div>
+                <div class="receipt-tracking"><span>TRACKING NUMBER</span><strong data-receipt="tracking">TW-2048-7193</strong><span class="receipt-check">✓ DELIVERED</span></div>
+                <div class="receipt-details">
+                  <div><span>SENDER</span><strong data-receipt="sender">Trustway Logistic Service</strong></div>
+                  <div><span>DELIVERED TO</span><strong data-receipt="recipient">Alex Taylor</strong></div>
+                  <div><span>DELIVERY ADDRESS</span><strong data-receipt="address">128 Wythe Avenue, Brooklyn, NY</strong></div>
+                  <div><span>PACKAGE</span><strong data-receipt="package">Standard parcel</strong></div>
+                  <div><span>DELIVERY DATE</span><strong data-receipt="date">Today</strong></div>
+                </div>
+                <div class="receipt-note-box"><span>DELIVERY NOTES</span><p data-receipt="notes">Delivered to recipient at front door.</p></div>
+                <div class="signature-area" id="signature-area"><div class="signature-line"></div><span>Recipient signature</span></div>
+                <div class="receipt-paper-foot"><span>We appreciate your trust.</span><strong>trustwaylogistic.com</strong></div>
+              </article>
+              <p class="preview-disclaimer">Preview only. Print or save as PDF to share your receipt.</p>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop hidden" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+      <section class="chat-modal">
+        <header class="chat-header">
+          <div class="avatar chat-avatar">JM<span class="online-indicator"></span></div>
+          <div><h2 id="chat-title">Jordan Miller</h2><p><span class="live-dot"></span> Your courier · typically replies quickly</p></div>
+          <button class="icon-button close-chat" type="button" aria-label="Close chat">×</button>
+        </header>
+        <div class="chat-shipment"><span>ABOUT YOUR DELIVERY</span><strong>TW-2048-7193 <i>·</i> Out for delivery</strong></div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="message courier-message-bubble"><span>Hi Alex! I’m on my way with your package. I should be there this afternoon.</span><small>12:40 PM</small></div>
+          <div class="message client-message-bubble"><span>Thanks for the update!</span><small>12:43 PM</small></div>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Write a message to Jordan</label>
+          <input id="chat-input" placeholder="Write a message…" autocomplete="off" />
+          <button class="send-button" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <p class="chat-footnote">For urgent delivery changes, please contact Trustway support.</p>
+      </section>
+    </div>
+  </body>
+</html>
